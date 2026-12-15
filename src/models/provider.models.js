@@ -1,6 +1,78 @@
 
 const mongoose = require("mongoose");
 
+// Keep generated service copy linked to its existing service until approval.
+const serviceDescriptionDraftSchema = new mongoose.Schema(
+  {
+    serviceId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Service",
+      required: true,
+    },
+
+    description: {
+      type: String,
+      trim: true,
+      maxlength: 2000,
+      required: true,
+    },
+  },
+  {
+    _id: false,
+  }
+);
+
+// Keep each generated portfolio caption linked to its uploaded work sample.
+const portfolioCaptionDraftSchema = new mongoose.Schema(
+  {
+    portfolioItemId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Portfolio",
+      required: true,
+    },
+
+    caption: {
+      type: String,
+      trim: true,
+      maxlength: 1000,
+      required: true,
+    },
+  },
+  {
+    _id: false,
+  }
+);
+
+// Keep all generated copy separate from live fields until provider approval.
+const aiProfileDraftSchema = new mongoose.Schema(
+  {
+    bio: {
+      type: String,
+      trim: true,
+      maxlength: 1000,
+      required: true,
+    },
+
+    serviceDescriptions: {
+      type: [serviceDescriptionDraftSchema],
+      default: [],
+    },
+
+    portfolioCaptions: {
+      type: [portfolioCaptionDraftSchema],
+      default: [],
+    },
+
+    generatedAt: {
+      type: Date,
+      required: true,
+    },
+  },
+  {
+    _id: false,
+  }
+);
+
 const providerSchema = new mongoose.Schema(
   {
     user: {
@@ -21,6 +93,13 @@ const providerSchema = new mongoose.Schema(
       trim: true,
       maxlength: 1000,
       required: true,
+    },
+
+    // Hide unapproved AI copy from ordinary provider queries and public responses.
+    aiProfileDraft: {
+      type: aiProfileDraftSchema,
+      default: undefined,
+      select: false,
     },
 
     location: {

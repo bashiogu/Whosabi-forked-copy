@@ -14,6 +14,8 @@ const verificationRoutes = require("./routes/verification.routes");
 const notificationRoutes = require("./routes/notification.routes");
 const reviewRoutes = require("./routes/review.routes");
 const paymentRoutes = require("./routes/payment.routes");
+const aiRoutes = require("./routes/ai.routes");
+const supportRoutes = require("./routes/support.routes");
 
 const app = express();
 
@@ -50,6 +52,8 @@ app.use("/api/v1/verifications", verificationRoutes);
 app.use("/api/v1/notifications", notificationRoutes);
 app.use("/api/v1/reviews", reviewRoutes);
 app.use("/api/v1/payments", paymentRoutes);
+app.use("/api/v1/ai", aiRoutes);
+app.use("/api/v1/support", supportRoutes);
 
 // Health check
 app.get("/", (req, res) => {

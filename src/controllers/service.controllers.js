@@ -1,11 +1,6 @@
 const Service = require("../models/service.models");
 const Provider = require("../models/provider.models");
-
-
-// Escape special regex characters in user search input
-const escapeRegex = (value) => {
-  return String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-};
+const escapeRegex = require("../helpers/escapeRegex");
 
 // Create a service
 const createService = async (req, res) => {

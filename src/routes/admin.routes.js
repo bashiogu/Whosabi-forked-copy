@@ -28,6 +28,14 @@ const {
   processSimulatedRefund,
   processPaystackRefund,
 } = require("../controllers/adminRefund.controllers");
+const {
+  getSupportTicketQueue,
+  updateSupportTicket,
+} = require("../controllers/support.controllers");
+const {
+  updateSupportTicketValidator,
+} = require("../validators/support.validators");
+const validate = require("../middlewares/validate");
 
 
 const { protect } = require("../middlewares/auth");
@@ -86,5 +94,13 @@ router.patch(
   processPaystackRefund
 );
 
+// Support-ticket triage remains restricted to authenticated administrators.
+router.get("/support-tickets", getSupportTicketQueue);
+router.patch(
+  "/support-tickets/:ticketId",
+  updateSupportTicketValidator,
+  validate,
+  updateSupportTicket,
+);
 
 module.exports = router;
